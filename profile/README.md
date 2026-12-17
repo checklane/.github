@@ -1,32 +1,29 @@
-<br>
-
-<p align="center">
+<p>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://checklane.sh/assets/email/checklane-logo-dark.png">
-    <img alt="Checklane" src="https://checklane.sh/assets/email/checklane-logo.png" width="200">
+    <img alt="Checklane" src="https://checklane.sh/assets/email/checklane-logo.png" width="180">
   </picture>
 </p>
 
-<h3 align="center">Fast, affordable CI for teams shipping with agents.</h3>
+### Fast, low-cost CI you don’t have to think about.
 
-<p align="center">
-  <a href="https://checklane.sh">Website</a> ·
-  <a href="https://checklane.sh/docs">Docs</a> ·
-  <a href="https://checklane.sh/pricing">Pricing</a> ·
-  <a href="https://checklane.sh/compare/github">Compare with GitHub</a> ·
-  <a href="https://checklane.sh/github-actions-cost-calculator">Cost calculator</a>
-</p>
+[Website](https://checklane.sh) · [Docs](https://checklane.sh/docs) · [Pricing](https://checklane.sh/pricing) · [Compare](https://checklane.sh/compare/github) · [Cost calculator](https://checklane.sh/github-actions-cost-calculator) · [Status](https://status.checklane.sh)
 
-<br>
+---
 
-Checklane runs your GitHub Actions jobs on AMD Ryzen Zen 5 runners for 75% less than GitHub. Your existing actions, secrets, service containers and caches work as they do on GitHub.
+Checklane runs your GitHub Actions on AMD Ryzen Zen 5 runners for 75% less than GitHub, with caching already set up. Every job gets a clean, isolated Linux virtual machine built from GitHub’s own Ubuntu images, billed by the second at $0.001 per vCPU-minute. Start with 3,000 free minutes every month on 2 vCPUs.
 
-- 3,000 free minutes a month on 2 vCPUs.
-- $0.001 per vCPU-minute on every machine size, billed by the second.
-- Linux x64 runners from 2–16 vCPUs with 8–64 GB of memory, plus 10 GB of repository cache included.
-- Every job runs in a fresh, isolated virtual machine hosted in Europe and destroyed when the job ends.
+## Platform
 
-Switch a job by changing one line in your workflow:
+- **Runners:** Linux x64 virtual machines from 2 to 16 vCPUs with 8 to 64 GB of memory. Up to 64 concurrent vCPUs per organization.
+- **Caching:** 10 GB of repository cache stored next to the runners, with built-in dependency caching for npm, pnpm, Go and more.
+- **Persistent disks:** Mount heavy directories like `node_modules` or Go’s build cache directly between jobs with [`checklane/disk`](https://github.com/checklane/disk).
+- **Spend limits:** Daily, weekly or monthly spend limits on prepaid credit that never expires.
+- **MCP server:** Connect Claude, Cursor, VS Code or Codex to inspect runs, read failed step logs and re-run failed jobs directly.
+
+## Quick start
+
+Point any Linux job in your existing workflow at Checklane:
 
 ```yaml
 jobs:
@@ -37,26 +34,30 @@ jobs:
       - run: npm test
 ```
 
-Pick a specific size with `checklane-2vcpu`, `checklane-4vcpu`, `checklane-8vcpu` or `checklane-16vcpu`.
+Target a specific machine size with `checklane-2vcpu`, `checklane-4vcpu`, `checklane-8vcpu` or `checklane-16vcpu`.
 
-## Public repositories
+## Repositories
 
-| Repository | What it does |
+| Repository | Description |
 | --- | --- |
-| [checklane/disk](https://github.com/checklane/disk) | GitHub Action that mounts persistent disks between runs (coming soon). |
-| [checklane/setup-php](https://github.com/checklane/setup-php) | Fork of `shivammathur/setup-php` with `use_builds_cache: true` on Checklane runners. |
-| [checklane/guide-examples](https://github.com/checklane/guide-examples) | Runnable GitHub Actions workflow examples from the Checklane guides. |
+| [`checklane/disk`](https://github.com/checklane/disk) | GitHub Action for mounting persistent cache disks between runs. |
+| [`checklane/setup-php`](https://github.com/checklane/setup-php) | Fork of `shivammathur/setup-php` with `use_builds_cache: true` on Checklane runners. |
+| [`checklane/guide-examples`](https://github.com/checklane/guide-examples) | Runnable GitHub Actions workflow examples from the Checklane guides. |
 
-## For AI agents
+## MCP & agent skills
 
-Connect Claude, Cursor, VS Code or Codex to the remote [MCP server](https://checklane.sh/docs/organization/mcp) at `https://mcp.checklane.sh` to read failed step logs, inspect per-step CPU and memory, check cache and spend, or re-run failed jobs.
+Connect your coding agent to the remote MCP server at `https://mcp.checklane.sh`:
 
-You can also install Checklane’s [agent skills](https://checklane.sh/docs/skills) (`move-to-checklane`, `make-ci-more-efficient`, `fix-flaky-tests`):
+```sh
+claude mcp add --transport http checklane https://mcp.checklane.sh
+```
+
+Or install Checklane’s agent skills (`move-to-checklane`, `make-ci-more-efficient`, `fix-flaky-tests`) from `https://checklane.sh`:
 
 ```sh
 npx skills add https://checklane.sh --skill move-to-checklane
 ```
 
-Machine-readable docs live at [llms.txt](https://checklane.sh/llms.txt) and the public runner pricing API is described in [openapi.json](https://checklane.sh/openapi.json).
+---
 
-Questions? Email [support@checklane.sh](mailto:support@checklane.sh).
+[Documentation](https://checklane.sh/docs) · [MCP setup](https://checklane.sh/docs/organization/mcp) · [llms.txt](https://checklane.sh/llms.txt) · [OpenAPI](https://checklane.sh/openapi.json) · [support@checklane.sh](mailto:support@checklane.sh)
