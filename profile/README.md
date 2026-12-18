@@ -6,13 +6,14 @@
 
 [checklane.sh](https://checklane.sh) · [Docs](https://checklane.sh/docs) · [Pricing](https://checklane.sh/pricing) · [Compare](https://checklane.sh/compare/github) · [Status](https://status.checklane.sh)
 
-Checklane runs your GitHub Actions on AMD Ryzen Zen 5 virtual machines for 75% less than GitHub, billed by the second with caching built in. Start with 3,000 free minutes every month on 2 vCPUs.
+Fast, affordable CI for teams shipping with agents. Checklane runs your GitHub Actions on faster machines for 75% less than GitHub. Start with 3,000 free minutes every month.
 
 ## What’s included
 
-- **Isolated Linux x64 runners:** 2 to 16 vCPUs with 8 to 64 GB of memory, built from GitHub’s own Ubuntu images.
-- **Built-in caching:** 10 GB per repository stored next to the runners, plus persistent disks via [`checklane/disk`](https://github.com/checklane/disk).
-- **MCP server & agent skills:** connect Claude, Cursor, VS Code or Codex to read failed step logs and re-run failed jobs.
+- **75% less than GitHub:** $0.001 per vCPU-minute on every machine size, billed by the second.
+- **Your own machine for every job:** every job gets a clean virtual machine that nobody else uses, from 2 to 16 vCPUs.
+- **Caching for GitHub Actions:** your cache is stored right next to our runners, with 10 GB per repository included.
+- **Your agents see what failed, right away:** connect your agent to our MCP server. It gets the log of the failed step in one call.
 
 ## Connect your agent
 
@@ -30,7 +31,6 @@ npx skills add https://checklane.sh --skill move-to-checklane
 
 ## Public repositories
 
-- [`checklane/disk`](https://github.com/checklane/disk): mount persistent cache disks between jobs.
+- [`checklane/disk`](https://github.com/checklane/disk): mount persistent cache disks between jobs (coming soon).
 - [`checklane/setup-php`](https://github.com/checklane/setup-php): `setup-php` with build caching enabled on Checklane runners.
 - [`checklane/guide-examples`](https://github.com/checklane/guide-examples): runnable workflow examples from the Checklane guides.
-- [`checklane/mcp`](https://github.com/checklane/mcp): remote MCP server setup and tool reference for `https://mcp.checklane.sh`.
