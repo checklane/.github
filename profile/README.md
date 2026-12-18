@@ -33,3 +33,4 @@ npx skills add https://checklane.sh --skill move-to-checklane
 - [`checklane/disk`](https://github.com/checklane/disk): mount persistent cache disks between jobs.
 - [`checklane/setup-php`](https://github.com/checklane/setup-php): `setup-php` with build caching enabled on Checklane runners.
 - [`checklane/guide-examples`](https://github.com/checklane/guide-examples): runnable workflow examples from the Checklane guides.
+- [`checklane/mcp`](https://github.com/checklane/mcp): remote MCP server setup and tool reference for `https://mcp.checklane.sh`.
